@@ -238,10 +238,24 @@
 
                 <form id="contact-form" class="contact-form">
                     <input type="hidden" name="access_key" value="9c4b023e-c1a5-4cb7-9258-3ec29a2a31d3">
-                    <input type="text" name="name" id="name" placeholder="Your Name" required>
-                    <input type="email" name="email" id="email" placeholder="Your Email" required>
-                    <textarea name="message" id="message" rows="5" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="btn">Send Message</button>
+
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" name="name" id="name" placeholder="Your Name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" placeholder="Your Email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea name="message" id="message" rows="5" placeholder="Your Message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="hero-button">Send Message</button>
+                    <p id="form-status" class="form-status"></p>
                 </form>
             </div>
         </section>

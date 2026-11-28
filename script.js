@@ -16,7 +16,8 @@ if (menuToggle && navLinks) {
 }
 
 // Contact Form Submission Feedback
-const contactForm = document.querySelector(".contact-form");
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
 
 if (contactForm) {
     contactForm.addEventListener("submit", async (e) => {
@@ -24,10 +25,11 @@ if (contactForm) {
 
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalBtnText = submitBtn.textContent;
-        const senderName = contactForm.querySelector('input[name="name"]').value.trim();
+        const senderName = document.getElementById("name").value.trim();
 
         submitBtn.textContent = "Sending...";
         submitBtn.disabled = true;
+        if (formStatus) formStatus.textContent = "";
 
         try {
             const formData = new FormData(contactForm);
@@ -39,13 +41,19 @@ if (contactForm) {
             const result = await response.json();
 
             if (result.success) {
-                alert(`Thanks, ${senderName}! Your message has been sent.`);
+                if (formStatus) {
+                    formStatus.textContent = `Thanks, ${senderName}! Your message has been sent.`;
+                }
                 contactForm.reset();
             } else {
-                alert("Something went wrong. Please try again or reach out via Email/WhatsApp.");
+                if (formStatus) {
+                    formStatus.textContent = "Something went wrong. Please try again.";
+                }
             }
         } catch (error) {
-            alert("Network error. Please check your connection and try again.");
+            if (formStatus) {
+                formStatus.textContent = "Network error. Please check your connection and try again.";
+            }
         } finally {
             submitBtn.textContent = originalBtnText;
             submitBtn.disabled = false;
