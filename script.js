@@ -16,15 +16,39 @@ if (menuToggle && navLinks) {
 }
 
 // Contact Form Submission Feedback
-const contactForm = document.getElementById('contact-form');
-const formStatus = document.getElementById('form-status');
+const contactForm = document.querySelector(".contact-form");
 
-if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
+if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById('name').value.trim();
 
-        formStatus.textContent = `Thanks, ${name}! Your message has been sent.`;
-        contactForm.reset();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+        const senderName = contactForm.querySelector('input[name="name"]').value.trim();
+
+        submitBtn.textContent = "Sending...";
+        submitBtn.disabled = true;
+
+        try {
+            const formData = new FormData(contactForm);
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                alert(`Thanks, ${senderName}! Your message has been sent.`);
+                contactForm.reset();
+            } else {
+                alert("Something went wrong. Please try again or reach out via Email/WhatsApp.");
+            }
+        } catch (error) {
+            alert("Network error. Please check your connection and try again.");
+        } finally {
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+        }
     });
 }
